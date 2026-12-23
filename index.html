@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Pila, arma tu hamburguesa en 3D</title>
+<meta name="claude:search" content="Armador de hamburguesas en 3D. La persona agrega, quita y reordena ingredientes que caen y se apilan, separa las capas para verlas por dentro y revisa la comanda con el total. Marca ficticia, en español, con cuatro paletas de color para elegir.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./estilos.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head>
+<body>
+<main>
+  <section class="mesa" id="mesa" aria-label="Tu hamburguesa en 3D">
+    <header><p class="marca">La Pila</p><p id="pisos">6 pisos</p></header>
+    <div id="temas" role="group" aria-label="Paleta de colores"></div>
+    <h1 id="nombre">Clásica</h1>
+    <div id="lona"></div>
+    <div id="etiquetas" aria-hidden="true"></div>
+    <div id="globo" hidden>
+      <b></b>
+      <div><button id="subir" type="button">Subir</button><button id="bajar" type="button">Bajar</button><button id="quitar" type="button">Quitar</button></div>
+    </div>
+    <p id="carga">Preparando la cocina…</p>
+    <p id="aviso" role="status"></p>
+    <div class="controles">
+      <button id="separar" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5m-3-3 3-3 3 3M4 12h16M12 21v-5m-3 3 3 3 3-3"/></svg><span>Separar</span></button>
+      <button id="deshacer" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Deshacer</span></button>
+      <button id="vaciar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3m-7 0 1 13h8l1-13"/></svg><span>Vaciar</span></button>
+    </div>
+  </section>
+  <section class="barra" aria-label="Ingredientes">
+    <div id="recetas" role="group" aria-label="Recetas listas"></div>
+    <ul id="carta"></ul>
+    <p class="nota">Toca un ingrediente de la hamburguesa para moverlo o quitarlo. Arrastra para girarla.</p>
+    <footer><div><span>Total</span><strong id="total">$0</strong></div><button id="comanda" type="button">Ver comanda</button></footer>
+  </section>
+</main>
+<dialog id="ticket" aria-labelledby="ticket-nombre">
+  <p>La Pila</p>
+  <h2 id="ticket-nombre"></h2>
+  <ul id="lineas"></ul>
+  <p class="suma"><span>Total</span><b id="ticket-total"></b></p>
+  <p id="orden"></p>
+  <p class="nota">Local ficticio. Es una prueba y no se envía ningún pedido.</p>
+  <button id="cerrar" type="button">Seguir armando</button>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

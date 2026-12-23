@@ -1,0 +1,107 @@
+/* Los colores llegan desde temas.js; estos son los de la paleta inicial. */
+:root { --centro: #c8431f; --medio: #7d1b12; --borde: #280807; --palabra: #ffb42b; --acento: #ffb42b; --sobre-acento: #2a0b06; --panel: #1c0c09; --tinta: #fff0df; --tarjeta: #321710; --activa: #4d2214; --gris: #dcb49c; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--borde); color: var(--tinta); font: 16px/1.45 Rubik, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(400px, 1fr); height: 100dvh; }
+
+.mesa { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 56%, var(--centro), var(--medio) 46%, var(--borde) 96%); color: #fff; }
+.mesa header { position: absolute; z-index: 2; top: 20px; left: 28px; display: flex; align-items: baseline; gap: 14px; pointer-events: none; }
+.mesa header p { margin: 0; font-weight: 500; }
+.marca { color: var(--palabra); font: 400 26px/1 'Bagel Fat One', Rubik, sans-serif; }
+#temas { position: absolute; z-index: 3; top: 10px; right: 16px; display: flex; }
+#temas button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; background: none; }
+#temas button::before { width: 26px; height: 26px; border: 2px solid rgb(255 255 255 / .55); border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); content: ''; transition: scale .15s; }
+#temas button[aria-pressed=true]::before { border-color: #fff; outline: 2px solid #fff; outline-offset: 2px; scale: 1.05; }
+h1 { position: absolute; top: 62px; left: 50%; margin: 0; transform: translateX(-50%); color: var(--palabra); font: 400 100px/1 'Bagel Fat One', Rubik, sans-serif; letter-spacing: -.02em; white-space: nowrap; pointer-events: none; }
+#lona { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+#lona:active { cursor: grabbing; }
+#lona canvas { display: block; touch-action: none; }
+#carga { position: absolute; inset: auto 24px 45%; margin: 0; text-align: center; font-weight: 500; pointer-events: none; }
+#aviso { position: absolute; z-index: 3; bottom: 92px; left: 50%; margin: 0; padding: 9px 18px; transform: translate(-50%, 10px); border-radius: 99px; background: #fff; color: #24100a; font-weight: 600; opacity: 0; pointer-events: none; transition: .22s; white-space: nowrap; }
+#aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+#aviso.alerta { background: var(--acento); color: var(--sobre-acento); }
+.controles { position: absolute; z-index: 2; bottom: 24px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
+.controles button { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--borde) 72%, transparent); color: #fff; font-weight: 500; }
+@media (hover: hover) { .controles button:not(:disabled):hover { background: var(--borde); } }
+.controles button[aria-pressed=true]:not(:disabled) { background: var(--acento); color: var(--sobre-acento); }
+.controles svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#etiquetas { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; }
+#etiquetas.ver { opacity: 1; }
+#etiquetas span { position: absolute; top: 0; left: 0; padding: 4px 12px; border-radius: 99px; background: #fff; color: #24100a; font-size: 14px; font-weight: 600; white-space: nowrap; }
+#globo { position: absolute; z-index: 4; top: 0; left: 0; padding: 12px; border-radius: 18px; background: #fff; color: #24100a; box-shadow: 0 14px 34px rgb(0 0 0 / .35); }
+#globo b { display: block; margin: 0 4px 9px; }
+#globo div { display: grid; gap: 6px; }
+#globo button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: #f1ebe6; font-weight: 600; }
+#globo #quitar { background: #ffe1dc; color: #a11a08; }
+
+.barra { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); }
+#recetas { display: flex; flex: none; flex-wrap: wrap; gap: 8px; padding: 22px 24px 14px; scrollbar-width: none; }
+#recetas button { flex: none; min-height: 44px; padding: 0 18px; border: 2px solid var(--tinta); border-radius: 99px; background: none; font-weight: 600; }
+#recetas button:hover { background: var(--tinta); color: var(--panel); }
+#recetas button:last-child { border-color: var(--acento); background: var(--acento); color: var(--sobre-acento); }
+#carta { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); align-content: start; gap: 12px; margin: 0; padding: 6px 24px 16px; overflow-y: auto; list-style: none; }
+#carta li { position: relative; }
+.mas { position: relative; display: grid; width: 100%; justify-items: center; padding: 8px 8px 14px; border: 3px solid transparent; border-radius: 22px; background: var(--tarjeta); transition: transform .12s, background .15s; }
+.mas:hover { background: color-mix(in srgb, var(--tarjeta) 86%, var(--tinta)); }
+.mas:active { transform: scale(.95); }
+.con .mas { border-color: var(--acento); background: var(--activa); }
+.mas img { width: 104px; height: 88px; object-fit: contain; transition: transform .2s; }
+.mas:hover img { transform: translateY(-4px) rotate(-3deg); }
+.mas b { font-weight: 600; line-height: 1.2; }
+.mas span { color: var(--gris); font-size: 15px; font-variant-numeric: tabular-nums; }
+.mas output { position: absolute; top: 8px; right: 8px; display: grid; min-width: 32px; height: 32px; place-items: center; border-radius: 99px; background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.mas output:empty { display: none; }
+.menos { position: absolute; top: 3px; left: 3px; display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 20px; background: none; color: var(--tinta); font-size: 28px; line-height: 1; }
+.menos:hover { background: var(--tarjeta); }
+.nota { flex: none; margin: 0; padding: 0 24px 14px; color: var(--gris); font-size: 14px; }
+footer { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px max(18px, env(safe-area-inset-bottom)); background: var(--acento); color: var(--sobre-acento); }
+footer span { display: block; font-size: 14px; font-weight: 500; }
+footer strong { font: 400 34px/1 'Bagel Fat One', Rubik, sans-serif; }
+#comanda, #cerrar { min-height: 54px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--sobre-acento); color: #fff; font-weight: 600; }
+
+dialog { width: min(400px, calc(100vw - 32px)); max-height: 90dvh; padding: 28px 26px 26px; border: 0; border-radius: 6px 6px 26px 26px; background: #fffaf2; color: #24100a; }
+dialog::backdrop { background: rgb(0 0 0 / .66); }
+dialog p { margin: 0; }
+dialog h2 { margin: 2px 0 16px; font: 400 36px/1.05 'Bagel Fat One', Rubik, sans-serif; }
+#lineas { margin: 0; padding: 14px 0; border-block: 2px dashed #d9c7b6; list-style: none; }
+#lineas li, .suma { display: flex; justify-content: space-between; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.suma { padding: 14px 0; font-size: 22px; font-weight: 700; }
+dialog .nota { color: #7a6558; padding: 12px 0 18px; }
+#cerrar { width: 100%; }
+
+@media (max-width: 860px) {
+  main { display: block; height: auto; }
+  html, body { height: auto; }
+  body { background: var(--panel); }
+  .mesa { position: sticky; z-index: 2; top: 0; height: 54dvh; min-height: 330px; }
+  .mesa header { top: 14px; left: 16px; gap: 10px; }
+  .marca { font-size: 22px; }
+  #temas { top: 4px; right: 6px; }
+  #temas button { width: 40px; }
+  h1 { top: 46px; }
+  .controles { bottom: 12px; gap: 6px; }
+  .controles button { min-height: 44px; padding: 0 13px; font-size: 14px; }
+  #aviso { bottom: 66px; font-size: 15px; }
+  #etiquetas span { margin-top: 5px; padding: 0 9px; font-size: 13px; line-height: 19px; }
+  #globo { top: auto; bottom: 64px; left: 50%; width: max-content; padding: 10px; transform: none !important; translate: -50% 0; text-align: center; }
+  #globo div { grid-auto-flow: column; }
+  #globo button { padding: 0 16px; }
+  .barra { overflow: visible; padding-bottom: 92px; }
+  #recetas { flex-wrap: nowrap; padding: 14px 16px 10px; overflow-x: auto; }
+  #carta { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 4px 16px 14px; overflow: visible; }
+  .mas { padding: 6px 4px 11px; border-radius: 18px; }
+  .mas img { width: 84px; height: 70px; }
+  .mas b { font-size: 14px; }
+  .mas span { font-size: 14px; }
+  .mas output { top: 5px; right: 5px; min-width: 28px; height: 28px; }
+  .nota { padding-inline: 16px; }
+  footer { position: fixed; z-index: 3; right: 0; bottom: 0; left: 0; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  footer strong { font-size: 28px; }
+  #comanda { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
